@@ -1,0 +1,8 @@
+import 'package:flutter/material.dart';
+import '../../services/auth_service.dart';
+import '../../services/firestore_service.dart';
+import '../../theme/qpsg_widgets.dart';
+import 'post_job_screen.dart';
+import 'applications_admin_screen.dart';
+
+class AdminDashboard extends StatelessWidget{ const AdminDashboard({super.key}); @override Widget build(BuildContext context)=>Scaffold(body:GradientShell(child:SafeArea(child:ListView(padding:const EdgeInsets.all(18),children:[Row(children:[const Expanded(child:QpsgHeader(title:'Admin Dashboard',subtitle:'Post jobs, manage applications and shortlist candidates.')),IconButton(onPressed:()=>AuthService.logout(), icon:const Icon(Icons.logout))]),const SizedBox(height:16),Row(children:[Expanded(child:ElevatedButton.icon(onPressed:()=>Navigator.push(context,MaterialPageRoute(builder:(_)=>const PostJobScreen())),icon:const Icon(Icons.add),label:const Text('Post Job'))),const SizedBox(width:10),Expanded(child:OutlinedButton.icon(onPressed:()=>Navigator.push(context,MaterialPageRoute(builder:(_)=>const ApplicationsAdminScreen())),icon:const Icon(Icons.people),label:const Text('Applications')))]),const SizedBox(height:16),StreamBuilder(stream:FirestoreService.allJobsAdmin(),builder:(c,s){if(!s.hasData)return const Center(child:CircularProgressIndicator());return Column(children:s.data!.map((j)=>Padding(padding:const EdgeInsets.only(bottom:12),child:PremiumCard(child:ListTile(title:Text(j.title,style:const TextStyle(fontWeight:FontWeight.w800)),subtitle:Text('${j.location} • ${j.status}'),trailing:IconButton(icon:const Icon(Icons.close),onPressed:()=>FirestoreService.closeJob(j.id)))))).toList());})]))));}

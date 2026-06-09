@@ -1,0 +1,28 @@
+[
+  {
+    "title": "AI/ML Engineer",
+    "location": "Gurugram",
+    "department": "IT Hiring",
+    "experience": "4-7 Years",
+    "jobType": "Full-time",
+    "salary": "As per industry standard",
+    "skills": "Python, SQL, Generative AI, Scikit-learn",
+    "qualification": "B.Tech/M.Tech/MCA",
+    "description": "Build intelligent production-grade AI solutions for enterprise use cases.",
+    "status": "Active",
+    "featured": true
+  },
+  {
+    "title": "General Surgeon",
+    "location": "Mahuva",
+    "department": "Healthcare Hiring",
+    "experience": "2+ Years",
+    "jobType": "Full-time",
+    "salary": "Negotiable",
+    "skills": "MS General Surgery, DNB, GMC Registration",
+    "qualification": "MS/DNB General Surgery",
+    "description": "Join a reputed hospital and deliver quality surgical care.",
+    "status": "Active",
+    "featured": true
+  }
+]
